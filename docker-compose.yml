@@ -1,0 +1,21 @@
+services:
+  system-monitor:
+    build: .
+    container_name: lyra_system_monitor
+    restart: unless-stopped
+    # Note: Host-level telemetry/power scripts require elevated access only inside trusted private LAN/VPNs.
+    # For read-only monitoring deployments, remove privileged/pid=host and mount only required paths.
+    network_mode: "host"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - ./data:/app/data
+      - ${LYRA_SCRIPTS_DIR:-./scripts}:/app/scripts
+      - ${LYRA_ISP_STATE_PATH:-./data/isp_usage_state}:/app/data/isp_usage_state:ro
+    environment:
+      - NODE_ENV=production
+      - PORT=${PORT:-3000}
+      - LYRA_MFA_SECRET=${LYRA_MFA_SECRET:?Set LYRA_MFA_SECRET in .env}
+      - LYRA_SCRIPTS_DIR=/app/scripts
+      - LYRA_ISP_STATE_PATH=/app/data/isp_usage_state
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}

@@ -1,0 +1,6 @@
+{
+  "name": "System Node Monitor",
+  "description": "Standardized dashboard for monitoring and managing home servers. Features real-time stats, script execution, and MFA security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
