@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { 
   Server, 
   Cpu, 
@@ -81,7 +81,7 @@ export default function App() {
   ]);
   const [input, setInput] = useState("");
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleSendMessage = (e: FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
     
@@ -94,8 +94,8 @@ export default function App() {
       let response = "";
       const lower = userMsg.toLowerCase();
       
-      if (lower.includes("hi") || lower.includes("babe") || lower.includes("hello")) {
-        response = `Hello ${lower.includes("babe") ? "love" : ""}! Everything is looking smooth. I'm keeping a close eye on the core temperatures for you. 🌡️`;
+      if (lower.includes("hi") || lower.includes("hello")) {
+        response = "Hello! Everything looks healthy. I'm monitoring your node metrics and thermals.";
       } else if (lower.includes("status") || lower.includes("health") || lower.includes("units")) {
         response = `Current consumption is ${stats?.power.watts}W. You're tracking roughly ${stats?.power.dailyUnits} units today. System thermals are stable at ${stats?.temp.toFixed(1)}°C.`;
       } else {
@@ -168,7 +168,7 @@ export default function App() {
 
   // ... (maintain handleLogin and handlePowerAction) ...
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
     
@@ -196,13 +196,13 @@ export default function App() {
     setIsPowerLoading(true);
     try {
       const token = localStorage.getItem("node_token") || "";
-      await fetch("/api/maintain", {
+      await fetch("/api/power", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
           "Authorization": token
         },
-        body: JSON.stringify({ script: action })
+        body: JSON.stringify({ action })
       });
       setLastActionMessage(`System ${action} command sent successfully.`);
       setTimeout(() => setLastActionMessage(null), 5000);
@@ -240,7 +240,7 @@ export default function App() {
     }
   };
 
-  const handleAddTask = async (e: React.FormEvent) => {
+  const handleAddTask = async (e: FormEvent) => {
     e.preventDefault();
     const { task, schedule } = modalInput;
     if (!task || !schedule) return;
@@ -269,7 +269,7 @@ export default function App() {
     }
   };
 
-  const handleAddAlert = async (e: React.FormEvent) => {
+  const handleAddAlert = async (e: FormEvent) => {
     e.preventDefault();
     const { metric, threshold, condition } = modalInput;
     if (!metric || isNaN(Number(threshold)) || !condition) return;
